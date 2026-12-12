@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Download and documentation
+    url: https://glancedict.heyblaine.com/
+    about: The DMG, the privacy page and the FAQ.
+  - name: Security report
+    url: https://github.com/blainehuang1028/GlanceDict/security/policy
+    about: Please report vulnerabilities privately, not in an issue.

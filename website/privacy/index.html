@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>隐私说明 · GlanceDict 一眼词典</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="GlanceDict 的数据存放在哪里、在线查询会发送什么、App 和网站收集什么。">
+<meta property="og:title" content="隐私说明 · GlanceDict 一眼词典">
+<meta property="og:description" content="GlanceDict 的数据存放在哪里、在线查询会发送什么、App 和网站收集什么。">
+<meta property="og:image" content="https://glancedict.heyblaine.com/assets/og.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://glancedict.heyblaine.com/privacy/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="隐私说明 · GlanceDict 一眼词典">
+<meta name="twitter:description" content="GlanceDict 的数据存放在哪里、在线查询会发送什么、App 和网站收集什么。">
+<meta name="twitter:image" content="https://glancedict.heyblaine.com/assets/og.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
+<link rel="canonical" href="https://glancedict.heyblaine.com/privacy/">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
+<meta property="og:locale" content="zh_CN">
+<style>
+@font-face {
+  font-family: "Newsreader";
+  src: url("/assets/fonts/Newsreader.woff2") format("woff2");
+  font-weight: 200 800; font-style: normal; font-display: swap;
+  unicode-range: U+0000-024F, U+0250-02FF, U+2010-2015, U+2018-201A, U+2026, U+20AC, U+2122;
+}
+/* Same tokens as the homepage (app palette, design/Theme.swift). */
+:root {
+  --page: #F3F2EE; --text: #1A1A1A; --text2: #5E5E5B; --text3: #6B6B67;
+  --hairline: rgba(0, 0, 0, .07); --mark: #B4602F;
+  --serif: "Newsreader", "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
+  --gutter: clamp(20px, 4vw, 40px);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text); font: 16px/1.7 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+::selection { background: rgba(180, 96, 47, .22); }
+:focus-visible { outline: 2px solid var(--mark); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 var(--gutter); }
+.bar { border-bottom: 1px solid var(--hairline); }
+.bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; font-size: 14px; color: var(--text2); }
+.wordmark { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--serif); font-size: 15px; letter-spacing: .16em; color: var(--text); }
+.wordmark img { width: 26px; height: 26px; border-radius: 6px; }
+.wordmark .dict { color: var(--text3); }
+.bar a.home { text-decoration: none; }
+.bar a.home:hover { color: var(--text); }
+h1 { margin: clamp(48px, 8vw, 88px) 0 0; font: 400 clamp(36px, 4.4vw, 48px)/1.15 var(--serif); letter-spacing: -.01em; }
+.lede { margin: 14px 0 0; font-size: 18px; color: var(--text2); text-wrap: pretty; }
+dl { margin: 36px 0 0; }
+.row { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 0 24px; padding: 22px 0; border-top: 1px solid var(--hairline); }
+dt { font-family: var(--serif); font-size: 19px; line-height: 1.5; }
+dd { margin: 0; color: var(--text2); text-wrap: pretty; }
+code { font: 14px ui-monospace, "SF Mono", Menlo, monospace; color: var(--text); background: rgba(0,0,0,.05); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.tail { margin: 0; padding: 22px 0 72px; border-top: 1px solid var(--hairline); font-size: 15px; color: var(--text3); }
+@media (max-width: 640px) { .row { grid-template-columns: 1fr; } dt { margin-bottom: 6px; } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="wordmark" href="/"><img src="/assets/icon-180.png" width="26" height="26" alt=""><span>GLANCE <span class="dict">DICT</span></span></a>
+    <a class="home" href="https://heyblaine.com">heyblaine.com</a>
+  </div>
+</header>
+<main class="wrap">
+  <h1>隐私说明</h1>
+  <p class="lede">GlanceDict 的 Mac 版和 iPhone 版都把数据留在你的设备和你自己的 iCloud 里，开发者看不到。</p>
+  <dl>
+      <div class="row"><dt>数据存在哪里</dt><dd>查词记录、生词本和复习进度存在你的 Mac 上，位置是 <code>~/Library/Application Support/GlanceDict/</code>。如果开启 iCloud 同步（默认开启，可以在设置里关闭），这些数据也会存进你自己的 iCloud 私有数据库，开发者没有访问权限。iPhone 版把这些数据存在 App 自己的沙盒里，并通过同一个 iCloud 私有数据库和 Mac 同步；不想同步可以在 iPhone 的「设置 → Apple 账户 → iCloud」里关掉 GlanceDict。</dd></div>
+      <div class="row"><dt>在线查询会发送什么</dt><dd>查词时，要查的文字会发送给第三方在线词典与翻译服务，以取得释义、例句和翻译。发送的只有要查的文字，不携带你的身份信息。离线英文词库、macOS/iOS 系统词典及 iOS 系统翻译均在本机运行，不会联网。</dd></div>
+      <div class="row"><dt>通过系统分享菜单查词（iPhone 版）</dt><dd>你在其他 App 选中文字并通过系统分享菜单交给 GlanceDict 时，扩展只会读取你主动分享的那段文本用于查词，不会读取剪贴板或其它 App 内容。</dd></div>
+      <div class="row"><dt>复习提醒（仅本机通知）</dt><dd>开启「每日复习提醒」后，系统会在你设定的本地时间通过本机通知提醒待复习单词，通知安排完全在设备本地计算，不会上传任何数据。</dd></div>
+      <div class="row"><dt>导出到 Anki 和 flomo（Mac 版）</dt><dd>只有你在导出窗口里点了推送才会发送。推送到 Anki 只连本机的 AnkiConnect，数据不离开你的 Mac。推送到 flomo 时，选中的生词（单词、音标、释义和标签）会发到你在设置里填的 flomo 地址；这个地址存在你 Mac 的钥匙串里。</dd></div>
+      <div class="row"><dt>反馈邮件</dt><dd>「发送反馈…」会用你的邮件 App 起草一封邮件，正文附上 App 版本、系统版本（macOS 或 iOS）和机型。发不发、改不改都由你决定。</dd></div>
+      <div class="row"><dt>App 收集什么</dt><dd>App 不含统计、广告或追踪代码，开发者没有自己的服务器，也没有账号体系。</dd></div>
+      <div class="row"><dt>这个网站收集什么</dt><dd>网站本身不放统计代码。如果以后要加，会先更新这一页。</dd></div>
+  </dl>
+  <p class="tail">有疑问可以写信给 <a href="mailto:blainehuang@outlook.com">blainehuang@outlook.com</a>。<a href="/">回到首页</a></p>
+</main>
+</body>
+</html>

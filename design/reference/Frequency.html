@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>词典 · 频次</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{color:inherit}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 1200px; height: 760px; display: flex; overflow: hidden; border-radius: 12px; background: {{t.win}}; color: {{t.text}}; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Helvetica Neue', sans-serif; -webkit-font-smoothing: antialiased; box-shadow: inset 0 0 0 1px {{t.edge}}">
+<div style="width: 240px; height: 760px; flex-shrink: 0">
+<dc-import name="Sidebar" dark="{{dark}}" active="freq" hint-size="240px,760px"></dc-import>
+</div>
+<main style="flex: 1; min-width: 0; display: flex; flex-direction: column; background: {{t.win}}">
+<header style="height: 52px; flex-shrink: 0; display: flex; align-items: center; gap: 12px; padding: 0 16px 0 24px; border-bottom: 1px solid {{t.sep}}">
+<h1 style="margin: 0; flex: 1; font-family: 'Newsreader', 'New York', Georgia, 'Songti SC', serif; font-size: 20px; font-weight: 500">频次</h1>
+<div role="group" aria-label="时间范围" style="display: flex; padding: 2px; border-radius: 8px; background: {{t.field}}">
+<sc-for list="{{tabs}}" as="tab" hint-placeholder-count="3">
+<button type="button" onClick="{{tab.pick}}" style="height: 24px; padding: 0 14px; border: 0; border-radius: 6px; background: {{tab.bg}}; box-shadow: {{tab.shadow}}; color: {{t.text}}; font-size: 12px; font-weight: {{tab.weight}}; cursor: pointer">{{tab.label}}</button>
+</sc-for>
+</div>
+</header>
+
+<div style="flex: 1; overflow: hidden; display: flex; justify-content: center; padding: 24px 40px">
+<div style="width: 100%; max-width: 800px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{stats}}" as="s" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 16px 18px; border-radius: 12px; background: {{t.card}}; box-shadow: 0 0 0 1px {{t.fieldEdge}}">
+<span style="font-size: 12px; color: {{t.text2}}">{{s.label}}</span>
+<span style="font-family: 'Newsreader', 'New York', Georgia, 'Songti SC', serif; font-size: 34px; font-weight: 400; letter-spacing: -0.5px; font-variant-numeric: tabular-nums">{{s.value}}</span>
+</div>
+</sc-for>
+</div>
+
+<section style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; padding: 0 4px">
+<h2 style="margin: 0; font-size: 12px; font-weight: 600; color: {{t.text3}}">查得最多的词</h2>
+<span style="font-size: 12px; color: {{t.text3}}">查了 3 次以上，可能值得收进生词本</span>
+</div>
+<div style="border-radius: 12px; background: {{t.card}}; box-shadow: 0 0 0 1px {{t.fieldEdge}}; overflow: hidden">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+<div style="display: flex; align-items: center; gap: 14px; height: 46px; padding: 0 12px 0 16px; border-top: {{r.border}}">
+<span style="width: 18px; font-size: 12px; color: {{t.text3}}; font-variant-numeric: tabular-nums">{{r.rank}}</span>
+<span style="width: 150px; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.w}}</span>
+<div style="flex: 1; height: 6px; border-radius: 3px; background: {{t.track}}; overflow: hidden"><div style="width: {{r.pct}}; height: 6px; border-radius: 3px; background: {{t.text2}}"></div></div>
+<span style="width: 40px; text-align: right; font-size: 13px; font-variant-numeric: tabular-nums">{{r.n}} 次</span>
+<div style="width: 96px; display: flex; justify-content: flex-end">
+<sc-if value="{{r.canAdd}}" hint-placeholder-val="{{ false }}">
+<button type="button" style="height: 24px; padding: 0 10px; border: 0; border-radius: 6px; background: {{t.accentSoft}}; color: {{t.accentText}}; font-size: 12px; font-weight: 500; cursor: pointer">加入生词本</button>
+</sc-if>
+<sc-if value="{{r.inVocab}}" hint-placeholder-val="{{ false }}">
+<span style="font-size: 12px; color: {{t.text3}}">已在生词本</span>
+</sc-if>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":true},"$preview":{"width":1200,"height":760}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { range: 'week' }; }
+  renderVals() {
+    const dark = this.props.dark ?? true;
+    const t = dark ? {
+      win: '#1B1B1B', sep: 'rgba(255,255,255,0.07)', edge: 'rgba(255,255,255,0.08)',
+      text: '#EDEDED', text2: '#A6A6A6', text3: '#8C8C8C', badge: 'rgba(255,255,255,0.09)',
+      field: '#262626', fieldEdge: 'rgba(255,255,255,0.09)', chip: 'rgba(255,255,255,0.07)', card: '#1F1F1F',
+      accent: '#EDEDED', accentText: '#D08A5E', accentSoft: 'rgba(255,255,255,0.07)', star: '#EDEDED',
+      seg: '#3A3A3A', green: '#A6A6A6', track: 'rgba(255,255,255,0.08)', fill: '#EDEDED',
+      red: '#EDEDED', orange: '#EDEDED', ink: '#EDEDED', onInk: '#141414', mark: '#D08A5E'
+    } : {
+      win: '#FBFBFA', sep: 'rgba(0,0,0,0.07)', edge: 'rgba(0,0,0,0.10)',
+      text: '#1A1A1A', text2: '#5E5E5B', text3: '#6B6B67', badge: 'rgba(0,0,0,0.07)',
+      field: '#EFEFED', fieldEdge: 'rgba(0,0,0,0.09)', chip: 'rgba(0,0,0,0.05)', card: '#FFFFFF',
+      accent: '#1A1A1A', accentText: '#B4602F', accentSoft: 'rgba(0,0,0,0.05)', star: '#1A1A1A',
+      seg: '#FFFFFF', green: '#5E5E5B', track: 'rgba(0,0,0,0.07)', fill: '#1A1A1A',
+      red: '#1A1A1A', orange: '#1A1A1A', ink: '#1A1A1A', onInk: '#FFFFFF', mark: '#B4602F'
+    };
+    const vocab = ['serendipity', 'beautiful', 'ubiquitous', 'meticulous', 'resilient', 'coherent'];
+    const data = {
+      week: { stats: [['查词次数', '22'], ['不同单词', '8'], ['查词天数', '5 / 7']],
+        rows: [['serendipity', 6], ['happy', 4], ['beautiful', 3], ['went', 3], ['apple', 2], ['serendipitous', 2], ['wish you happy', 1], ['美丽', 1]] },
+      month: { stats: [['查词次数', '58'], ['不同单词', '27'], ['查词天数', '18 / 30']],
+        rows: [['serendipity', 9], ['happy', 7], ['beautiful', 6], ['went', 5], ['ubiquitous', 4], ['apple', 3], ['meticulous', 3], ['resilient', 2]] },
+      all: { stats: [['查词次数', '214'], ['不同单词', '96'], ['查词天数', '41']],
+        rows: [['serendipity', 12], ['happy', 10], ['beautiful', 9], ['went', 8], ['ubiquitous', 6], ['meticulous', 5], ['apple', 4], ['coherent', 4]] }
+    };
+    const r = this.state.range;
+    const d = data[r];
+    const max = d.rows[0][1];
+    const tabs = [['week', '本周'], ['month', '本月'], ['all', '全部']].map(([id, label]) => ({
+      label,
+      bg: id === r ? t.seg : 'transparent',
+      shadow: id === r ? '0 1px 2px rgba(0,0,0,0.12)' : 'none',
+      weight: id === r ? 600 : 400,
+      pick: () => this.setState({ range: id })
+    }));
+    const rows = d.rows.map(([w, n], i) => {
+      const inVocab = vocab.indexOf(w) >= 0;
+      return {
+        w, n, rank: i + 1,
+        pct: Math.round((n / max) * 100) + '%',
+        border: i === 0 ? '0' : '1px solid ' + t.sep,
+        inVocab,
+        canAdd: !inVocab && n >= 3
+      };
+    });
+    return { t, dark, tabs, rows, stats: d.stats.map(([label, value]) => ({ label, value })) };
+  }
+}
+</script>
+</body>
+</html>

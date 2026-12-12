@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><link rel="stylesheet" href="../card.css"><style>
+.card{padding-bottom:140px}
+.grid{flex:1;min-height:0;margin-top:64px;display:grid;gap:20px;grid-template-columns:1fr 1fr;grid-template-rows:1.25fr 1fr 1fr}
+.tile{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.tile.wide{grid-column:span 2;flex-direction:row}
+.tile .t{padding:26px 30px 0;font-size:36px;font-weight:700;line-height:1.35}
+.tile .d{padding:6px 30px 0;font-size:26px;color:var(--stone);line-height:1.45}
+.tile .pic{flex:1;min-height:0;margin-top:18px;background:url(../shots/swirl-core.webp) center/cover}
+.tile .pic{position:relative;overflow:hidden}
+.tile .pic img{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:block;
+width:auto!important;height:auto!important;max-width:calc(100% - 40px);max-height:calc(100% - 40px);
+filter:drop-shadow(0 10px 22px rgba(0,0,0,.22))}
+.wide .txt{width:40%;padding-top:14px}.wide .pic{margin:0;flex:1}
+</style></head><body><section class="card">
+<div class="meta">GlanceDict · 一眼词典</div>
+<h1>它能做的，<br>都在这一页。</h1>
+<div class="grid">
+ <div class="tile wide"><div class="txt"><div class="t">浮窗查词</div><div class="d">选中、⌥D 或连按 ⌘C，<br>查完关掉，接着读。</div></div>
+  <div class="pic"><img class="panel" src="../shots/panel-word.png"></div></div>
+ <div class="tile"><div class="t">生词本 · 标签</div><div class="d">右键打标签，按标签筛。</div><div class="pic"><img class="win" src="../shots/main-vocab-grid.png"></div></div>
+ <div class="tile"><div class="t">生词导出</div><div class="d">推 Anki、flomo；导 TSV、CSV。</div><div class="pic"><img class="crop" src="../shots/crop-export-menu.png"></div></div>
+ <div class="tile"><div class="t">复习记录</div><div class="d">灰格子记 12 周，提醒可开。</div><div class="pic"><img class="crop" src="../shots/crop-heatmap.png"></div></div>
+ <div class="tile"><div class="t">历史 · 按时间</div><div class="d">今天、最近 7 天都能筛。</div><div class="pic"><img class="win" src="../shots/main-history-filter.png"></div></div>
+</div>
+<div class="page-number" style="bottom:72px">句子直接翻 · 离线词库 · iCloud 同步 · 免费 · 不用注册</div>
+</section></body></html>

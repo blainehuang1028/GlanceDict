@@ -1,0 +1,39 @@
+{
+  "type": "social-cards",
+  "lang": "cn",
+  "brief": {
+    "audience": "小红书读者",
+    "job": "以个人分享和吐槽口吻介绍简洁词典",
+    "template": "social-cards",
+    "formats": [
+      "html",
+      "pdf",
+      "png"
+    ],
+    "page_target": 1,
+    "required_assets": [
+      "design/social-covers/source/1-官网背景卡片(圆角)/hero.png"
+    ],
+    "acceptance_checks": [
+      "一张封面",
+      "标题简介原文保留",
+      "真实截图完整显示"
+    ],
+    "explicit_deviations": [
+      "简介放大至52px，收尾48px；图片框850px至1564px，完整保留背景图"
+    ]
+  },
+  "content": {
+    "title": "一个词典，真的不用有那么多功能",
+    "cards": [
+      {
+        "heading": "一个词典，真的不用有那么多功能",
+        "paragraphs": [
+          "查完就关，别给我安排那么多事。",
+          "所以我自己做了一个。"
+        ],
+        "image": "design/social-covers/source/1-官网背景卡片(圆角)/hero.png"
+      }
+    ]
+  }
+}

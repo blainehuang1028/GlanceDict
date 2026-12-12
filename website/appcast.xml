@@ -1,0 +1,27 @@
+<?xml version="1.0" standalone="yes"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>GlanceDict</title>
+        <item>
+            <title>1.2.0</title>
+            <pubDate>Thu, 03 Dec 2026 04:16:17 +0800</pubDate>
+            <link>https://glancedict.heyblaine.com/</link>
+            <sparkle:version>30</sparkle:version>
+            <sparkle:shortVersionString>1.2.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[<h3>GlanceDict 1.2</h3>
+<ul>
+<li>生词本可以给词加标签，按标签和状态筛选；右键就能加，标签多了在「管理标签…」里改名、合并、删除。</li>
+<li>生词可以直接推出去：Anki 开着并装了 AnkiConnect，就推到你选的牌组，重复的词自动跳过；也可以填自己的 flomo API 地址，每个词发一条 memo。</li>
+<li>导出 Anki（TSV）会带上标签，并可按标签筛选导出；CSV 文件导出整个生词本。</li>
+<li>复习页下方多了一张热力图，最近 12 周的复习记录一眼看完，点一格列出那天复习过的词。</li>
+<li>复习提醒：在设置里打开，选一个时间，当天有词到期才发通知，默认关闭。</li>
+<li>历史页可以只看今天、最近 7 天或最近 30 天，也能多选后一起删除。</li>
+<li>划词时去掉单词首尾的标点，「glance,」和「「词典」」都能直接命中原词。</li>
+<li>侧栏底部只留设置齿轮，点它或按 ⌘, 打开设置；设置里加了「发送反馈…」，会打开一封写好版本信息的邮件。</li>
+</ul>
+]]></description>
+            <enclosure url="https://glancedict.heyblaine.com/download/GlanceDict-1.2.0-30.dmg" length="10901425" type="application/octet-stream" sparkle:edSignature="Em93gZ24RJ2Yp61DhDcKEik6gfGlGyZYysbYXXq2pKqb2+4XQigRg8bHdPO8oldz7Oxbewaas8X3wt/hb4ieBQ=="/>
+        </item>
+    </channel>
+</rss>

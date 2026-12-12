@@ -1,0 +1,80 @@
+{
+  "type": "social-cards",
+  "lang": "cn",
+  "brief": {
+    "audience": "小红书读者",
+    "job": "用痛点、功能与真实截图介绍简洁词典",
+    "template": "social-cards",
+    "formats": [
+      "html",
+      "pdf",
+      "png"
+    ],
+    "page_target": 6,
+    "required_assets": [
+      "assets/01.png",
+      "assets/02.png",
+      "assets/03.png",
+      "assets/04.png",
+      "assets/05.png",
+      "assets/06.png"
+    ],
+    "acceptance_checks": [
+      "六张卡片",
+      "每张一个功能和痛点",
+      "圆角背景展示框不铺满整张",
+      "真实截图完整显示"
+    ],
+    "explicit_deviations": [
+      "沿用封面纸色，以六张功能卡替代另加封面；展示框用官网同款背景合成真实截图；标题88px，说明44px",
+      "用户明确要求标题在逗号处换行，以显式br保留完整语意；标题行内不再自动拆词"
+    ]
+  },
+  "content": {
+    "title": "查个词，不用搞得那么重。",
+    "cards": [
+      {
+        "heading": "查个词，不用搞得那么重。",
+        "paragraphs": [
+          "免费，也轻量。日常查词，一个小工具就够了。"
+        ],
+        "image": "assets/01.png"
+      },
+      {
+        "heading": "查完就走，别打断我看东西。",
+        "paragraphs": [
+          "需要时叫出悬浮查词窗，查完关掉，继续读。"
+        ],
+        "image": "assets/02.png"
+      },
+      {
+        "heading": "词典就好好做词典。",
+        "paragraphs": [
+          "没有 AI 助手，也没有翻译工作台。不用的功能，就别往里塞了。"
+        ],
+        "image": "assets/03.png"
+      },
+      {
+        "heading": "打开词典，就让我好好看个词。",
+        "paragraphs": [
+          "单词、释义、例句，清清楚楚。界面干净，看着也舒服。"
+        ],
+        "image": "assets/04.png"
+      },
+      {
+        "heading": "查过就忘，总得有个地方捡回来。",
+        "paragraphs": [
+          "查过的词有历史，想记的词存起来。还能接着复习，不用另开一个软件。"
+        ],
+        "image": "assets/05.png"
+      },
+      {
+        "heading": "换台 Mac，不用从头攒生词。",
+        "paragraphs": [
+          "查词历史和生词本，支持 iCloud 同步。自己的积累，换台电脑接着用。"
+        ],
+        "image": "assets/06.png"
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+name: Feature request
+description: Suggest a change to how GlanceDict works.
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to do that the app makes hard today? A concrete situation helps.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you have in mind
+      description: How would you like it to work? Sketches and screenshots of other apps are fine.
+    validations:
+      required: true
+  - type: checkboxes
+    id: fit
+    attributes:
+      label: Does it keep the app light?
+      description: GlanceDict deliberately stays small. See CONTRIBUTING.md.
+      options:
+        - label: It does not add AI features, a feed, streaks, accounts or analytics
+          required: true
+        - label: I checked that the app does not already do this
+          required: true

@@ -1,0 +1,92 @@
+{
+  "version": "semantic-icon-design/v0.1",
+  "route": "concept-to-package",
+  "app_context": {
+    "app_name": "GlanceDict / 一眼词典",
+    "category": "macOS dictionary",
+    "job_to_be_done": "reveal a translation instantly from a selected word",
+    "tone": "modern editorial, warm paper, calm and memorable, softly skeuomorphic flat"
+  },
+  "style": {
+    "direction": "outlined-friendly-action-mark",
+    "svg_convertibility": "high",
+    "style_notes": "Selected concept is the indexed dictionary page. Refine it with Apple-like softly skeuomorphic flat construction: substantial flat layers, restrained shallow depth, soft edge highlights and gentle ambient separation, without transparent glass or photorealistic 3D."
+  },
+  "icon_intent": {
+    "metaphor": "a visible dictionary object performing a lookup",
+    "small_size_readability": "clear at 64x64",
+    "must_feel_like": ["dictionary", "translation", "instant lookup", "warm editorial identity"],
+    "must_not_feel_like": ["pure wordmark", "random abstract sculpture", "generic language switcher", "old-fashioned bookplate"]
+  },
+  "layering_policy": {
+    "negative_space_strategy": "overlay-fill-layer",
+    "cutouts_are_layers": true,
+    "description": "All gaps and selections remain separate opaque shapes."
+  },
+  "canvas": {
+    "size": 1024,
+    "composition_anchor": "center",
+    "subject_scale": {"width_pct": [0.48, 0.68], "height_pct": [0.48, 0.68]},
+    "safe_area": {"x": [170, 854], "y": [170, 854]},
+    "alignment": "optically centered"
+  },
+  "background": {
+    "type": "solid",
+    "color": "#F2E7D5",
+    "gradient_stops": [],
+    "gradient_policy": {"applies": false, "reason": "warm paper field"},
+    "composer_fill_target": {"solid": "extended-srgb:0.89 0.82 0.72 1"}
+  },
+  "layers": [
+    {
+      "id": "object-silhouette",
+      "order": 1,
+      "role": "recognizable lookup object",
+      "format_target": "svg",
+      "shape_model": "filled rounded page, card, or lookup window silhouette",
+      "fill": "#2D2925",
+      "bounds": {"x": [210, 814], "y": [190, 834]},
+      "geometry_constraints": ["fully opaque fills", "clean softened contour", "frame visually reduced by about 20 percent", "one restrained shallow edge highlight", "no transparent glass", "no glossy plastic"],
+      "must_preserve": ["recognizable concrete object", "strong silhouette", "simple geometry"],
+      "must_not_add": ["reference circle", "floating dot", "folded sculpture", "magnifying glass"]
+    },
+    {
+      "id": "bilingual-content",
+      "order": 2,
+      "role": "translation evidence inside the object",
+      "format_target": "svg",
+      "shape_model": "one Latin cue and one Chinese cue integrated into the object",
+      "fill": "#F8F3E8",
+      "bounds": {"x": [300, 724], "y": [300, 724]},
+      "geometry_constraints": ["large simple marks", "readable at small size", "no decorative ligature", "paper face reads as one softly raised opaque layer"],
+      "must_preserve": ["two-language relationship", "secondary to the object silhouette"],
+      "must_not_add": ["long wordmark", "G monogram", "dense text"]
+    },
+    {
+      "id": "lookup-accent",
+      "order": 3,
+      "role": "selected word or active index",
+      "format_target": "svg",
+      "shape_model": "short copper selection bar or tab",
+      "fill": "#B9683F",
+      "bounds": {"x": [270, 754], "y": [260, 760]},
+      "geometry_constraints": ["single compact accent", "clean regular geometry", "softly raised opaque selection strip", "no gloss"],
+      "must_preserve": ["lookup action", "warm brand cue"],
+      "must_not_add": ["extra dots", "sparkles", "arrow"]
+    }
+  ],
+  "conversion_constraints": {
+    "target_layer_count": "2-5",
+    "svg_first": true,
+    "forbidden_in_svg_assets": ["filter", "clipPath", "mask", "stroke", "opacity", "shadow", "glow", "bevel", "blur"]
+  },
+  "image_generation_constraints": {
+    "priority": "recognizable object and clear silhouette over decorative rendering",
+    "avoid": ["photorealism", "heavy drop shadow", "deep inner shadow", "transparent glass", "glossy 3D object", "busy texture", "pure typography logo", "reference topology"]
+  },
+  "candidates": [
+    {"id": "indexed-page-soft-depth", "generation_seed": 427816, "description": "selected indexed-page concept with restrained warm paper and shallow material depth"},
+    {"id": "indexed-page-soft-resin", "generation_seed": 735209, "description": "selected indexed-page concept with a softer charcoal resin frame and tactile orange selection layer"}
+  ],
+  "status": "User selected the indexed dictionary page. Generating two Imagen refinements in a softly skeuomorphic flat Apple-like visual language; not yet packaging or replacing the app icon."
+}

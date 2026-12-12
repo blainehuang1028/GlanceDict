@@ -1,0 +1,102 @@
+{
+  "type": "social-cards",
+  "lang": "cn",
+  "brief": {
+    "audience": "小红书读者",
+    "job": "用简洁图文介绍下载、安装、功能与设置",
+    "template": "social-cards",
+    "formats": [
+      "html",
+      "pdf",
+      "png"
+    ],
+    "page_target": 9,
+    "required_assets": [
+      "assets/hero.png",
+      "assets/install-clean.svg",
+      "assets/intro-permission-clean.svg",
+      "assets/intro-shortcuts-clean.svg",
+      "assets/permissions-clean.svg",
+      "assets/shortcuts-clean.svg",
+      "assets/usage.png",
+      "assets/vocab.png",
+      "assets/sync-clean.svg"
+    ],
+    "acceptance_checks": [
+      "9 张竖版卡片",
+      "引导和设置均展示权限与划词",
+      "官网链接可点击"
+    ],
+    "explicit_deviations": [
+      "使用用户桌面原有圆角背景截图；采用已确认的项目社媒卡片版式"
+    ]
+  },
+  "content": {
+    "title": "一眼词典下载与使用指南",
+    "cards": [
+      {
+        "heading": "一眼词典下载与使用指南",
+        "paragraphs": [
+          "Mac 上查词、翻译和复习，一篇看懂。"
+        ],
+        "image": "assets/hero.png"
+      },
+      {
+        "heading": "下载与安装",
+        "paragraphs": [
+          "打开官网 glancedict.heyblaine.com 。 下载 Mac 版，打开 DMG 后拖进「应用程序」。 支持 macOS 15 及以上，Apple 芯片与 Intel 均可用。"
+        ],
+        "image": "assets/install-clean.svg"
+      },
+      {
+        "heading": "引导：开启辅助功能",
+        "paragraphs": [
+          "首次打开后，按引导前往系统设置。 在「隐私与安全性 → 辅助功能」打开 GlanceDict。 返回引导，确认显示「已授权」。"
+        ],
+        "image": "assets/intro-permission-clean.svg"
+      },
+      {
+        "heading": "引导：选择查词方式",
+        "paragraphs": [
+          "在引导中选择是否开启划词图标。 选中文字后点击图标，就能查询。 也可以使用页面列出的快捷键。"
+        ],
+        "image": "assets/intro-shortcuts-clean.svg"
+      },
+      {
+        "heading": "设置：查看权限",
+        "paragraphs": [
+          "打开「设置 → 权限」，可以查看授权状态。 划词图标、⌥D 和连按 ⌘C 需要辅助功能权限。"
+        ],
+        "image": "assets/permissions-clean.svg"
+      },
+      {
+        "heading": "设置：修改快捷键",
+        "paragraphs": [
+          "打开「设置 → 快捷键」，更改按键组合。 划词图标也可以在这里开启或关闭。"
+        ],
+        "image": "assets/shortcuts-clean.svg"
+      },
+      {
+        "heading": "单词和句子都能查",
+        "paragraphs": [
+          "短词查词典，长句翻译，也能手动切换。 在线词典提供释义与例句。 离线词库和系统词典断网也能查单词。"
+        ],
+        "image": "assets/usage.png"
+      },
+      {
+        "heading": "生词留下来复习",
+        "paragraphs": [
+          "查到想记的词，加入生词本。 按复习计划回顾，也可以导出 Anki 或 CSV。 历史和频次帮你找回查过的词。"
+        ],
+        "image": "assets/vocab.png"
+      },
+      {
+        "heading": "设置与 iCloud 同步",
+        "paragraphs": [
+          "在「设置」中调整字号、登录启动和快捷键。 iCloud 同步默认开启，可在「词典与同步」关闭。 同步开关修改后，需重启应用。"
+        ],
+        "image": "assets/sync-clean.svg"
+      }
+    ]
+  }
+}

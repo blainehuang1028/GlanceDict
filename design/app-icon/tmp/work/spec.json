@@ -1,0 +1,58 @@
+{
+  "name": "GlanceDictIcon",
+  "canvas": 1024,
+  "source_reference": "app-icon.origin.png, generated in this project with Imagen and explicitly selected by the user",
+  "brief": "Preserve the selected softly skeuomorphic flat indexed-dictionary icon exactly for the macOS app asset catalog.",
+  "semantic_review": {
+    "status": "accepted-approximation",
+    "identity_risk": "low",
+    "basis": "Original generated concept was explicitly accepted by the user; exact raster fidelity is more important than converting its renderer-sensitive warm paper, shallow resin depth, bilingual glyphs, and soft edge material into approximate vector layers.",
+    "route": "accepted-approximation",
+    "notes": "The generic package keeps one rendered baseline layer for local source and rounded preview export. It is not claimed as an editable Icon Composer package."
+  },
+  "source_analysis": {
+    "fidelity_target": "preserve the selected centered indexed page, warm ivory field, charcoal backing plate, terracotta selected row, serif A, and white 文",
+    "identity_risk": "low",
+    "route": "accepted-approximation",
+    "must_preserve": [
+      "continuous rounded page silhouette with compact right-side index tab",
+      "three dictionary-entry rows and selected terracotta middle row",
+      "exact generated A and 文 glyph appearance",
+      "softly skeuomorphic flat material and warm palette"
+    ],
+    "must_not_add": [
+      "transparent glass",
+      "new symbols or text",
+      "stronger bevel, glow, or shadow",
+      "different index-tab geometry"
+    ],
+    "components": [
+      {
+        "id": "rendered-artwork",
+        "layer": "rendered artwork baseline",
+        "format": "png",
+        "source_provenance": "generated-in-task and user-approved",
+        "alignment_basis": "center-cropped from the approved 1254px Imagen source to enlarge the mark within the macOS safe area",
+        "spec_constraints": [
+          "single 1024px RGB source image",
+          "no resynthesis or vector approximation",
+          "rounded mask belongs only to preview and app-icon renditions"
+        ]
+      }
+    ],
+    "acceptance_checks": [
+      "rounded preview preserves the selected identity and all bilingual glyphs",
+      "64px and 32px reductions keep the page, selected row, A, and 文 recognizable",
+      "generic package is not represented as an Icon Composer package"
+    ]
+  },
+  "layers": [
+    {
+      "name": "rendered artwork baseline",
+      "png": "cropped-source-1024.png",
+      "composer": {
+        "include": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+name: Bug report
+description: Something in GlanceDict is wrong or crashes.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. If this is a security problem, please write to blainehuang@outlook.com
+        instead of opening an issue (see SECURITY.md).
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Where
+      options:
+        - Mac app
+        - Website
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version and build
+      description: Settings › 通用 shows both.
+      placeholder: "1.2.0 (Build 30)"
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: macOS version
+      placeholder: "macOS 15.2 · Apple silicon"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what the app did instead. Include the word or sentence you looked up and which source was selected.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Select "glance" in Safari
+        2. Press ⌥D
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots, recordings or logs
+      description: Drag files here. A screen recording of a timing problem is worth more than a description.
+    validations:
+      required: false

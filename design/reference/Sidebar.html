@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>侧边栏</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;display=swap">
+<style>
+body{margin:0}
+button{font-family:inherit}
+</style>
+</helmet>
+<aside style="width: 240px; height: 760px; box-sizing: border-box; display: flex; flex-direction: column; background: {{t.side}}; border-right: 1px solid {{t.sep}}; color: {{t.text}}; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Helvetica Neue', sans-serif; -webkit-font-smoothing: antialiased">
+<div style="height: 52px; flex-shrink: 0; display: flex; align-items: center; gap: 8px; padding: 0 20px">
+<span style="width: 12px; height: 12px; border-radius: 50%; background: #FF5F57"></span>
+<span style="width: 12px; height: 12px; border-radius: 50%; background: #FEBC2E"></span>
+<span style="width: 12px; height: 12px; border-radius: 50%; background: #28C840"></span>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 2px; padding: 8px 20px 22px">
+<div style="font-family: 'Newsreader', 'New York', Georgia, serif; font-size: 19px; font-weight: 500; letter-spacing: 2.4px; line-height: 1.1; white-space: nowrap">GLANCE<span style="display: inline-block; width: 9px"></span><span style="color: {{t.text3}}">DICT</span></div>
+<div style="font-size: 11px; letter-spacing: 1px; color: {{t.text3}}">一眼词典</div>
+</div>
+
+<div style="padding: 0 12px 14px">
+<a href="{{n.search.href}}" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border-radius: 9px; background: {{n.search.bg}}; box-shadow: 0 0 0 1px {{t.line}}; color: {{t.text}}; text-decoration: none; font-size: 13px; font-weight: 500">
+<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"></circle><path d="M10.5 10.5L14 14"></path></svg>
+<span style="flex: 1">查词</span>
+<span style="font-size: 11px; color: {{t.text3}}">⌘K</span></a>
+</div>
+
+<nav style="display: flex; flex-direction: column; gap: 1px; padding: 0 12px">
+<a href="{{n.history.href}}" style="display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 10px; border-radius: 8px; background: {{n.history.bg}}; color: {{n.history.color}}; text-decoration: none; font-size: 13px; font-weight: {{n.history.weight}}">
+<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="5.8"></circle><path d="M8 4.8V8l2.2 1.4"></path></svg>历史</a>
+<a href="{{n.vocab.href}}" style="display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 10px; border-radius: 8px; background: {{n.vocab.bg}}; color: {{n.vocab.color}}; text-decoration: none; font-size: 13px; font-weight: {{n.vocab.weight}}">
+<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 2.5h8v11l-4-2.6-4 2.6z"></path></svg>
+<span style="flex: 1">生词本</span>
+<span style="font-size: 12px; color: {{t.text3}}; font-variant-numeric: tabular-nums">12</span></a>
+<a href="{{n.review.href}}" style="display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 10px; border-radius: 8px; background: {{n.review.bg}}; color: {{n.review.color}}; text-decoration: none; font-size: 13px; font-weight: {{n.review.weight}}">
+<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.2 8A5.2 5.2 0 1 1 11.6 4.2"></path><path d="M13.5 2.5v2.8h-2.8"></path></svg>
+<span style="flex: 1">复习</span>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: {{t.text3}}"><span style="width: 6px; height: 6px; border-radius: 3px; background: {{t.mark}}"></span>1</span></a>
+<a href="{{n.freq.href}}" style="display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 10px; border-radius: 8px; background: {{n.freq.bg}}; color: {{n.freq.color}}; text-decoration: none; font-size: 13px; font-weight: {{n.freq.weight}}">
+<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3.5 13V9M8 13V3.5M12.5 13V6.5"></path></svg>频次</a>
+</nav>
+
+<div style="padding: 24px 22px 8px; font-size: 11px; color: {{t.text3}}">最近</div>
+<nav style="display: flex; flex-direction: column; padding: 0 12px">
+<sc-for list="{{recent}}" as="r" hint-placeholder-count="6">
+<a href="{{r.href}}" style="display: block; height: 30px; line-height: 30px; padding: 0 10px; border-radius: 8px; color: {{t.text2}}; text-decoration: none; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.w}}</a>
+</sc-for>
+</nav>
+
+<div style="flex: 1"></div>
+<div style="padding: 12px 12px 14px 18px; display: flex; align-items: center; gap: 10px">
+<span aria-hidden="true" style="width: 26px; height: 26px; flex-shrink: 0; border-radius: 50%; background: {{t.badge}}; color: {{t.text}}; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center">K</span>
+<span style="flex: 1; font-size: 13px">Kai</span>
+<button type="button" aria-label="设置" style="width: 30px; height: 30px; border: 0; border-radius: 7px; background: transparent; color: {{t.text2}}; display: flex; align-items: center; justify-content: center; cursor: pointer">
+<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="2.2"></circle><path d="M8 1.8v1.6M8 12.6v1.6M1.8 8h1.6M12.6 8h1.6M3.6 3.6l1.1 1.1M11.3 11.3l1.1 1.1M3.6 12.4l1.1-1.1M11.3 4.7l1.1-1.1"></path></svg>
+</button>
+</div>
+</aside>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":true},"active":{"editor":"enum","options":["search","history","vocab","review","freq"],"default":"search"},"$preview":{"width":240,"height":760}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const dark = this.props.dark ?? true;
+    const active = this.props.active ?? 'search';
+    const t = dark ? {
+      side: '#141414', sep: 'rgba(255,255,255,0.06)', line: 'rgba(255,255,255,0.10)',
+      text: '#EDEDED', text2: '#A6A6A6', text3: '#8C8C8C',
+      sel: 'rgba(255,255,255,0.07)', badge: 'rgba(255,255,255,0.09)', mark: '#D08A5E'
+    } : {
+      side: '#F3F3F1', sep: 'rgba(0,0,0,0.06)', line: 'rgba(0,0,0,0.10)',
+      text: '#1A1A1A', text2: '#5E5E5B', text3: '#6B6B67',
+      sel: 'rgba(0,0,0,0.055)', badge: 'rgba(0,0,0,0.07)', mark: '#B4602F'
+    };
+    const sfx = dark ? '' : 'Light';
+    const files = { search: 'Main', history: 'History', vocab: 'Vocab', review: 'Review', freq: 'Frequency' };
+    const n = {};
+    Object.keys(files).forEach((id) => {
+      const on = id === active;
+      n[id] = {
+        href: files[id] + sfx + '.dc.html',
+        bg: on ? t.sel : 'transparent',
+        color: on ? t.text : t.text2,
+        weight: on ? 500 : 400
+      };
+    });
+    const recent = ['serendipity', 'serendipitous', 'wish you happy', '美丽', 'beautiful', 'went'].map((w) => ({
+      w, href: w === 'serendipity' ? 'Result' + sfx + '.dc.html' : '#'
+    }));
+    return { t, n, recent };
+  }
+}
+</script>
+</body>
+</html>
