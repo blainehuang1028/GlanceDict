@@ -71,16 +71,24 @@ then.
 
 - **1.2.0** is the release you can download today: signed with a Developer ID, notarised by Apple,
   free.
-- **2.0** is the current line: the same Mac app with the 2.0 review and storage fixes.
+- **2.0** is the current line: the same Mac app with the 2.0 review and storage fixes. No 2.0 build
+  is published yet.
 - The interface is Simplified Chinese. An English interface is not available yet.
 - This repository contains the **macOS app only**. The iPhone app is not open source and is not
   part of this repository.
 
 ## Install
 
-Download the DMG from [glancedict.heyblaine.com](https://glancedict.heyblaine.com/) — open it, drag
-GlanceDict into Applications, then grant Accessibility on first launch if you want `⌥D`, double copy
-and the selection icon. Building from source is described below.
+Download 1.2.0 from [glancedict.heyblaine.com](https://glancedict.heyblaine.com/) — open the DMG,
+drag GlanceDict into Applications, then grant Accessibility on first launch if you want `⌥D`, double
+copy and the selection icon.
+
+New Mac builds will be attached to [Releases](https://github.com/blainehuang1028/GlanceDict/releases);
+none are published there yet. Building from source is described below.
+
+**Updates.** The app checks its own feed once a day with Sparkle and offers a newer build when the
+feed has one. 1.2.0 (Build 30) is the current entry; the feed's EdDSA signature matches the key
+compiled into the app, and the DMG it points to is notarised by Apple.
 
 ## Build from source
 

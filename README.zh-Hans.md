@@ -60,14 +60,21 @@ Mac 上的词典常常长成学习平台：信息流、打卡、排名，再配�
 ## 现在的状态
 
 - **1.2.0** 是今天可以下载的版本：Developer ID 签名，已通过 Apple 公证，免费。
-- **2.0** 是当前开发线：同一个 Mac 版，带上 2.0 的复习与存储修复。
+- **2.0** 是当前开发线：同一个 Mac 版，带上 2.0 的复习与存储修复。目前还没有发布 2.0 的安装包。
 - App 界面是简体中文。
 - 本仓库**只有 macOS 版**。iPhone 版不开源，也不在这个仓库里。
 
 ## 安装
 
-从 [glancedict.heyblaine.com](https://glancedict.heyblaine.com/) 下载 DMG，打开后把 GlanceDict
-拖进「应用程序」。第一次启动时，如果你要用 `⌥D`、连按复制和划词图标，就按提示打开辅助功能权限。
+从 [glancedict.heyblaine.com](https://glancedict.heyblaine.com/) 下载 1.2.0，打开 DMG，把
+GlanceDict 拖进「应用程序」。第一次启动时，如果你要用 `⌥D`、连按复制和划词图标，就按提示打开
+辅助功能权限。
+
+以后的 Mac 新版本会挂在 [Releases](https://github.com/blainehuang1028/GlanceDict/releases)，目前
+还没有发布任何一个。从源码构建见下文。
+
+**更新。** App 每天用 Sparkle 检查一次自己的更新源，有新版本就在 App 内提示。现在源里是 1.2.0
+（Build 30）；源的 EdDSA 签名与 App 内置的公钥一致，它指向的 DMG 已通过 Apple 公证。
 
 ## 从源码构建
 

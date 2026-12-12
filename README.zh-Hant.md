@@ -63,14 +63,21 @@ Mac 上的詞典常常長成學習平台：動態消息、連續打卡、排行�
 ## 現在的狀態
 
 - **1.2.0** 是今天可以下載的版本：Developer ID 簽章，已通過 Apple 公證，免費。
-- **2.0** 是目前開發線：同一個 Mac 版，帶上 2.0 的複習與儲存修正。
+- **2.0** 是目前開發線：同一個 Mac 版，帶上 2.0 的複習與儲存修正。目前還沒有發布 2.0 的安裝包。
 - App 介面是簡體中文。
 - 本倉庫**只有 macOS 版**。iPhone 版不開源，也不在這個倉庫裡。
 
 ## 安裝
 
-從 [glancedict.heyblaine.com](https://glancedict.heyblaine.com/) 下載 DMG，打開後把 GlanceDict
-拖進「應用程式」。第一次啟動時，如果你要用 `⌥D`、連按複製和選取圖示，就依提示開啟輔助使用權限。
+從 [glancedict.heyblaine.com](https://glancedict.heyblaine.com/) 下載 1.2.0，打開 DMG，把
+GlanceDict 拖進「應用程式」。第一次啟動時，如果你要用 `⌥D`、連按複製和選取圖示，就依提示開啟
+輔助使用權限。
+
+之後的 Mac 新版本會放在 [Releases](https://github.com/blainehuang1028/GlanceDict/releases)，目前
+還沒有發布任何一個。從原始碼建置見下文。
+
+**更新。** App 每天用 Sparkle 檢查一次自己的更新來源，有新版本就在 App 內提示。目前來源裡是
+1.2.0（Build 30）；來源的 EdDSA 簽章與 App 內建的公鑰一致，它指向的 DMG 已通過 Apple 公證。
 
 ## 從原始碼建置
 

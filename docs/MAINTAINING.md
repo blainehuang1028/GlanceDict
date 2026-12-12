@@ -36,7 +36,9 @@ path.
 3. Publish the update feed: put the DMGs in `build/sparkle-updates/` and run `./tools/appcast.sh`
    with the EdDSA private key available. The feed and the DMGs must land on the same server path, and
    the download URL in `website/index.html`, `website/llms.txt` and the feed must agree.
-4. Copy the changed files from `website/` to the server, then verify over HTTPS: the page, the feed,
+4. Attach the same DMG to a GitHub Release and publish it, so the repository carries the build too.
+   A release is only published after the DMG passes notarisation and the feed signature verifies.
+5. Copy the changed files from `website/` to the server, then verify over HTTPS: the page, the feed,
    `llms.txt`, the privacy page and the DMG hash.
 
 The EdDSA key and the notarisation credentials stay off the repository.
