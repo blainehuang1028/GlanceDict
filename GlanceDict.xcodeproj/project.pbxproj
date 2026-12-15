@@ -65,6 +65,7 @@
 		B93F88AB80683D0C37E504CD /* AnkiConnectClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B885085ED797F80D740B20D /* AnkiConnectClient.swift */; };
 		BADBF9E6D6C2A044EB4FCD6D /* DebugSampleData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F5A7F6A26475AFCD4E6EBEF /* DebugSampleData.swift */; };
 		BBA97D2C1C0A4C1B293B7B85 /* AppTypography.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FAC5DFD4EF42A99D278BDA6 /* AppTypography.swift */; };
+		BE28281D890B69F0DE98426E /* THIRD_PARTY_NOTICES.md in Resources */ = {isa = PBXBuildFile; fileRef = A7CCDDE29E33A39E60BCAAFE /* THIRD_PARTY_NOTICES.md */; };
 		BE33FE955396CA5AA51ABF3D /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 035EBF4E8031A8F565002A62 /* Components.swift */; };
 		C078CB11A7E4B84CB2C59B55 /* DictionaryHTMLView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A3B050769C10C784D843E6E /* DictionaryHTMLView.swift */; };
 		C943C6C7F1B98C5E63F22976 /* SettingsInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AB2C76DEC8CCBBBA56AA680 /* SettingsInput.swift */; };
@@ -152,6 +153,7 @@
 		A6AF03C0834FEF58809EC287 /* DoubleCopyMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoubleCopyMonitor.swift; sourceTree = "<group>"; };
 		A74C94796BAB9A45E4DF7FC7 /* DictionaryScrollbar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DictionaryScrollbar.swift; sourceTree = "<group>"; };
 		A784360843695AFC0782117A /* GlanceDict.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = GlanceDict.entitlements; sourceTree = "<group>"; };
+		A7CCDDE29E33A39E60BCAAFE /* THIRD_PARTY_NOTICES.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = THIRD_PARTY_NOTICES.md; sourceTree = "<group>"; };
 		A99E22C13BC486C9A648BF9F /* ReviewExampleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewExampleTests.swift; sourceTree = "<group>"; };
 		B6CB3D2EBCCC2B58C0FC0134 /* GlanceDictTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlanceDictTests.swift; sourceTree = "<group>"; };
 		BC15CFF8C333E8977C297075 /* AppCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppCoordinator.swift; sourceTree = "<group>"; };
@@ -201,6 +203,7 @@
 		264F6CA91653BA6A39C0DA6F = {
 			isa = PBXGroup;
 			children = (
+				A7CCDDE29E33A39E60BCAAFE /* THIRD_PARTY_NOTICES.md */,
 				99AEA14765F4305ABD778320 /* GlanceDict */,
 				7FBBDD1B4C7296FF89104B65 /* GlanceDictTests */,
 				77C0E30DFBD668AE0AD316E4 /* Products */,
@@ -442,6 +445,7 @@
 				163C71EBBC6A1B395C65ADE1 /* Newsreader-Italic.ttf in Resources */,
 				0F0530ACE1472D0748CAC4B6 /* Newsreader.ttf in Resources */,
 				AB1A41599D346FDFDCE07582 /* OFL.txt in Resources */,
+				BE28281D890B69F0DE98426E /* THIRD_PARTY_NOTICES.md in Resources */,
 				A562C1F37E6A093603A963E7 /* ecdict.sqlite in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -577,7 +581,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 31;
+				CURRENT_PROJECT_VERSION = 32;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				DEVELOPMENT_TEAM = 8F4U9332CT;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -677,7 +681,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 31;
+				CURRENT_PROJECT_VERSION = 32;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = 8F4U9332CT;
 				ENABLE_NS_ASSERTIONS = NO;

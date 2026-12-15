@@ -69,12 +69,13 @@ code { font: 14px ui-monospace, "SF Mono", Menlo, monospace; color: var(--text);
   <p class="lede">GlanceDict 的 Mac 版和 iPhone 版都把数据留在你的设备和你自己的 iCloud 里，开发者看不到。</p>
   <dl>
       <div class="row"><dt>数据存在哪里</dt><dd>查词记录、生词本和复习进度存在你的 Mac 上，位置是 <code>~/Library/Application Support/GlanceDict/</code>。如果开启 iCloud 同步（默认开启，可以在设置里关闭），这些数据也会存进你自己的 iCloud 私有数据库，开发者没有访问权限。iPhone 版把这些数据存在 App 自己的沙盒里，并通过同一个 iCloud 私有数据库和 Mac 同步；不想同步可以在 iPhone 的「设置 → Apple 账户 → iCloud」里关掉 GlanceDict。</dd></div>
-      <div class="row"><dt>在线查询会发送什么</dt><dd>查词时，要查的文字会发送给第三方在线词典与翻译服务，以取得释义、例句和翻译。发送的只有要查的文字，不携带你的身份信息。离线英文词库、macOS/iOS 系统词典及 iOS 系统翻译均在本机运行，不会联网。</dd></div>
+      <div class="row"><dt>在线查询会发送什么</dt><dd>联网查词时，要查的单词或句子会发给有道（<code>dict.youdao.com</code> 和 <code>fanyi.youdao.com</code>）。GlanceDict 用的是有道公开的网页接口，没有 API key；有道是第三方，它的条款同样适用。随文字一起发送的是普通请求信息：一个固定的桌面浏览器 User-Agent、指向有道自己站点的 <code>Referer</code>，以及这些接口要求的签名参数。不发送 Cookie，也不保存 Cookie；不发送账号、设备标识或广告标识。在线状态下点喇叭播放发音时，App 还会从有道下载这个单词的音频，同样不带 Cookie。离线词库、系统词典和 iOS 系统翻译都在本机运行，不联网。</dd></div>
+      <div class="row"><dt>检查更新（Mac 版）</dt><dd>Sparkle 大约每天从 <code>glancedict.heyblaine.com</code> 取一次签名的更新清单，只有存在新版本并且你允许时才下载。这是一次普通的 HTTPS 下载，不携带你的查词记录、历史或生词本内容。</dd></div>
       <div class="row"><dt>通过系统分享菜单查词（iPhone 版）</dt><dd>你在其他 App 选中文字并通过系统分享菜单交给 GlanceDict 时，扩展只会读取你主动分享的那段文本用于查词，不会读取剪贴板或其它 App 内容。</dd></div>
       <div class="row"><dt>复习提醒（仅本机通知）</dt><dd>开启「每日复习提醒」后，系统会在你设定的本地时间通过本机通知提醒待复习单词，通知安排完全在设备本地计算，不会上传任何数据。</dd></div>
       <div class="row"><dt>导出到 Anki 和 flomo（Mac 版）</dt><dd>只有你在导出窗口里点了推送才会发送。推送到 Anki 只连本机的 AnkiConnect，数据不离开你的 Mac。推送到 flomo 时，选中的生词（单词、音标、释义和标签）会发到你在设置里填的 flomo 地址；这个地址存在你 Mac 的钥匙串里。</dd></div>
       <div class="row"><dt>反馈邮件</dt><dd>「发送反馈…」会用你的邮件 App 起草一封邮件，正文附上 App 版本、系统版本（macOS 或 iOS）和机型。发不发、改不改都由你决定。</dd></div>
-      <div class="row"><dt>App 收集什么</dt><dd>App 不含统计、广告或追踪代码，开发者没有自己的服务器，也没有账号体系。</dd></div>
+      <div class="row"><dt>App 收集什么</dt><dd>App 不含统计、广告或追踪代码，也没有账号体系。App 自己会连的服务器只有提供更新清单的那一台，它收不到你的查词记录、生词本或复习数据。</dd></div>
       <div class="row"><dt>这个网站收集什么</dt><dd>网站本身不放统计代码。如果以后要加，会先更新这一页。</dd></div>
   </dl>
   <p class="tail">有疑问可以写信给 <a href="mailto:blainehuang@outlook.com">blainehuang@outlook.com</a>。<a href="/">回到首页</a></p>

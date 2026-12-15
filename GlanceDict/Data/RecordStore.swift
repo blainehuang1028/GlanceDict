@@ -27,33 +27,11 @@ final class RecordStore: ObservableObject {
     private var isMirroringToCloudKit = false
     private var syncObserver: NSObjectProtocol?
     private let saveContext: (ModelContext) throws -> Void
-    /// Last failed save, shown as a banner in the library window.
+    /// Last failed save or read, shown as a banner in the library window.
     @Published private(set) var saveError: String?
     /// The end of the last successful CloudKit import or export, kept across launches.
     @Published private(set) var lastSyncedAt: Date?
     private static let lastSyncedAtKey = "lastSyncedAt"
-    private static let lastExportedAtKey = "lastExportedAt"
-    /// The end of the last successful export. It only says that an export finished, never that every
-    /// re-queued record was part of it: CloudKit exports in its own batches.
-    @Published private(set) var lastExportedAt: Date?
-    /// When "重新上传" last succeeded, and how many records it covered. Kept across launches so the
-    /// Settings row can say what was requested, not claim what iCloud finished.
-    @Published private(set) var requeueRequestedAt: Date?
-    @Published private(set) var requeueRequestedCount: Int
-    /// Why the last re-upload could not finish; the request is not claimed as done then.
-    @Published private(set) var requeueError: String?
-    /// Injected in tests to simulate an unreadable store without touching a real file.
-    var fetchAllForRequeue: (() throws -> (lookups: [LookupRecord], words: [VocabularyItem]))?
-    private static let requeueRequestedAtKey = "requeueRequestedAt"
-    private static let requeueRequestedCountKey = "requeueRequestedCount"
-
-    /// An export finished after the request. This is not proof that every requested record reached
-    /// iCloud; the UI must say so instead of calling the batch complete.
-    var hasExportedSinceRequest: Bool {
-        guard let requested = requeueRequestedAt, let exported = lastExportedAt else { return false }
-        return exported >= requested
-    }
-
     var context: ModelContext { container.mainContext }
     /// Called after due dates may have changed: a word added or removed, graded or rescheduled here, or changes
     /// imported from iCloud. The review reminder recomputes its next time from it, and both lookup views
@@ -71,9 +49,6 @@ final class RecordStore: ObservableObject {
         self.saveContext = saveContext
         self.defaults = defaults
         lastSyncedAt = defaults.object(forKey: Self.lastSyncedAtKey) as? Date
-        lastExportedAt = defaults.object(forKey: Self.lastExportedAtKey) as? Date
-        requeueRequestedAt = defaults.object(forKey: Self.requeueRequestedAtKey) as? Date
-        requeueRequestedCount = defaults.integer(forKey: Self.requeueRequestedCountKey)
         isSyncEnabledAtLaunch = !inMemory && (syncEnabled ?? AppSettings.isICloudSyncEnabled)
         let schema = Schema([LookupRecord.self, VocabularyItem.self, ReviewEvent.self])
         if inMemory {
@@ -130,15 +105,6 @@ final class RecordStore: ObservableObject {
         guard isMirroringToCloudKit else { return }
         Task { await checkICloudAccount() }
         observeSyncEvents()
-        // One-time: push records that older builds uploaded to the CloudKit Development environment.
-        // Only a Production-signed build may spend the flag: debug builds and the unit-test host also open
-        // this store, but they talk to the Development environment. The flag is written only after the
-        // local re-marking really succeeded, so a failed or interrupted run is retried next launch.
-        if Self.isProductionCloudKit, !defaults.bool(forKey: Self.didRequeueForProductionKey) {
-            if requeueAllForUpload().isComplete {
-                defaults.set(true, forKey: Self.didRequeueForProductionKey)
-            }
-        }
     }
 
     /// Opens an in-memory store when the file on disk cannot be opened, leaving the original file exactly
@@ -157,7 +123,6 @@ final class RecordStore: ObservableObject {
         if let syncObserver { NotificationCenter.default.removeObserver(syncObserver) }
     }
 
-    private static let didRequeueForProductionKey = "didRequeueForProduction"
 
     /// SwiftData mirrors through NSPersistentCloudKitContainer, which reports each import/export here.
     /// Without this a rejected container or quota error would fail silently.
@@ -170,22 +135,17 @@ final class RecordStore: ObservableObject {
                   event.endDate != nil else { return }
             MainActor.assumeIsolated {
                 self?.applySyncEvent(error: event.error, succeeded: event.succeeded,
-                                     syncedAt: event.type == .setup ? nil : event.endDate,
-                                     exported: event.type == .export)
+                                     syncedAt: event.type == .setup ? nil : event.endDate)
                 if event.succeeded, event.type == .import { self?.notifyVocabularyChange() }
             }
         }
     }
 
-    func applySyncEvent(error: Error?, succeeded: Bool, syncedAt: Date?, exported: Bool = false) {
+    func applySyncEvent(error: Error?, succeeded: Bool, syncedAt: Date?) {
         if let error {
             syncEventProblem = Self.describeSyncError(error)
         } else if succeeded {
             syncEventProblem = nil
-            if exported, let exportedAt = syncedAt ?? lastSyncedAt {
-                lastExportedAt = exportedAt
-                defaults.set(exportedAt, forKey: Self.lastExportedAtKey)
-            }
             guard let syncedAt else { return }
             accountCheck += 1
             accountProblem = nil
@@ -242,12 +202,6 @@ final class RecordStore: ObservableObject {
         return containers.contains(cloudKitContainerID)
     }
 
-    static var isProductionCloudKit: Bool {
-        guard let task = SecTaskCreateFromSelf(nil),
-              let value = SecTaskCopyValueForEntitlement(task, "com.apple.developer.icloud-container-environment" as CFString, nil)
-        else { return false }
-        return value as? String == "Production"
-    }
 
     func checkICloudAccount() async {
         guard isMirroringToCloudKit else { return }
@@ -329,25 +283,53 @@ final class RecordStore: ObservableObject {
     // MARK: Vocabulary
 
     func vocabularyItem(for word: String) -> VocabularyItem? {
+        try? vocabularyItemThrowing(for: word)
+    }
+
+    /// Throws when the book cannot be read, so a caller that decides a write from it can tell
+    /// "no such word" from "could not look". `vocabularyItem(for:)` flattens that for display.
+    private func vocabularyItemThrowing(for word: String) throws -> VocabularyItem? {
         var exact = FetchDescriptor<VocabularyItem>(predicate: #Predicate { $0.word == word })
         exact.fetchLimit = 1
-        if let hit = (try? context.fetch(exact))?.first { return hit }
+        if let hit = try context.fetch(exact).first { return hit }
 
         let lowered = word.lowercased()
         if lowered != word {
             var loweredQuery = FetchDescriptor<VocabularyItem>(predicate: #Predicate { $0.word == lowered })
             loweredQuery.fetchLimit = 1
-            if let hit = (try? context.fetch(loweredQuery))?.first { return hit }
+            if let hit = try context.fetch(loweredQuery).first { return hit }
         }
 
-        let all = (try? context.fetch(FetchDescriptor<VocabularyItem>())) ?? []
-        return all.first { $0.word.lowercased() == lowered }
+        return try context.fetch(FetchDescriptor<VocabularyItem>())
+            .first { $0.word.lowercased() == lowered }
+    }
+
+    /// The whole book, or nil when the read failed. A caller that changes every item must not treat
+    /// a failed read as an empty book: it would report success while changing nothing.
+    private func vocabularyItems() -> [VocabularyItem]? {
+        do {
+            return try context.fetch(FetchDescriptor<VocabularyItem>())
+        } catch {
+            reportReadFailure(error, what: "生词本")
+            return nil
+        }
+    }
+
+    /// A failed read is shown in the same banner as a failed save. Both mean the store could not be
+    /// used, and neither may be hidden behind an empty result.
+    private func reportReadFailure(_ error: Error, what: String) {
+        saveError = "无法读取\(what)：\(error.localizedDescription)"
     }
 
     /// Adds the word unless it is already there.
     @discardableResult
     func addVocabulary(word: String, phonetic: String, meaning: String, now: Date = Date()) -> Bool {
-        guard vocabularyItem(for: word) == nil else { return true }
+        do {
+            guard try vocabularyItemThrowing(for: word) == nil else { return true }
+        } catch {
+            reportReadFailure(error, what: "生词本")
+            return false
+        }
         context.insert(VocabularyItem(word: word, phonetic: phonetic, meaning: meaning, now: now))
         return saveVocabularyChange()
     }
@@ -363,9 +345,14 @@ final class RecordStore: ObservableObject {
 
     @discardableResult
     func removeVocabulary(word: String) -> Bool {
-        guard let existing = vocabularyItem(for: word) else { return true }
-        context.delete(existing)
-        return saveVocabularyChange()
+        do {
+            guard let existing = try vocabularyItemThrowing(for: word) else { return true }
+            context.delete(existing)
+            return saveVocabularyChange()
+        } catch {
+            reportReadFailure(error, what: "生词本")
+            return false
+        }
     }
 
     private func saveVocabularyChange() -> Bool {
@@ -413,7 +400,8 @@ final class RecordStore: ObservableObject {
     @discardableResult
     func renameTag(_ tag: String, to newName: String) -> String? {
         guard let name = VocabularyItem.normalizedTags([newName]).first else { return nil }
-        for item in (try? context.fetch(FetchDescriptor<VocabularyItem>())) ?? [] {
+        guard let items = vocabularyItems() else { return nil }
+        for item in items {
             let renamed = item.tags.map { VocabularyItem.isSameTag($0, tag) || VocabularyItem.isSameTag($0, name) ? name : $0 }
             if renamed != item.tags { item.tags = renamed }
         }
@@ -423,7 +411,8 @@ final class RecordStore: ObservableObject {
     /// Takes a tag off every word; the words stay.
     @discardableResult
     func removeTag(_ tag: String) -> Bool {
-        for item in (try? context.fetch(FetchDescriptor<VocabularyItem>())) ?? [] where item.hasTag(tag) {
+        guard let items = vocabularyItems() else { return false }
+        for item in items where item.hasTag(tag) {
             item.tags = item.tags.filter { !VocabularyItem.isSameTag($0, tag) }
         }
         return saveOrRollback()
@@ -520,85 +509,6 @@ final class RecordStore: ObservableObject {
             removedAny = true
         }
         if removedAny { _ = saveVocabularyChange() }
-    }
-
-    /// Core Data marks a record as uploaded once, so records written while an older build talked to the
-    /// CloudKit Development environment never reach Production. Bumping a private metadata field makes a
-    /// record dirty again without changing a single byte of what the user wrote. No temporary marker
-    /// ever enters `meaning`, so a legitimate trailing zero-width character is untouched, and there is
-    /// nothing to repair after a crash: touched records stay dirty and a retry is idempotent.
-    ///
-    /// Read and save failures are reported, not swallowed. The caller may only remember a request when
-    /// `isComplete`. A run that stops halfway leaves no claim and simply runs again next launch.
-    @discardableResult
-    func requeueAllForUpload() -> RequeueOutcome {
-        requeueError = nil
-        // A temporary store has no durable rows and is not the real database; mark nothing there.
-        guard !isTemporary else {
-            let message = "临时模式下不会重新上传：原数据库没有打开，本次修改也不会保存。"
-            requeueError = message
-            return RequeueOutcome(requeued: 0, error: message)
-        }
-        let lookups: [LookupRecord]
-        let words: [VocabularyItem]
-        do {
-            if let fetchAllForRequeue {
-                (lookups, words) = try fetchAllForRequeue()
-            } else {
-                lookups = try context.fetch(FetchDescriptor<LookupRecord>())
-                words = try context.fetch(FetchDescriptor<VocabularyItem>())
-            }
-        } catch {
-            // Nothing was written or consumed: a later launch can read and try again.
-            let message = "无法读取本地记录，未能重新上传：\(error.localizedDescription)"
-            requeueError = message
-            return RequeueOutcome(requeued: 0, error: message)
-        }
-        var requeued = 0
-        if let count = requeue(lookups, \.cloudTouch) {
-            requeued += count
-        } else {
-            return RequeueOutcome(requeued: requeued, error: requeueError)
-        }
-        if let count = requeue(words, \.cloudTouch) {
-            requeued += count
-        } else {
-            return RequeueOutcome(requeued: requeued, error: requeueError)
-        }
-        let now = Date()
-        requeueRequestedAt = now
-        requeueRequestedCount = requeued
-        defaults.set(now, forKey: Self.requeueRequestedAtKey)
-        defaults.set(requeued, forKey: Self.requeueRequestedCountKey)
-        return RequeueOutcome(requeued: requeued, error: nil)
-    }
-
-    struct RequeueOutcome: Equatable {
-        var requeued: Int
-        var error: String?
-        var isComplete: Bool { error == nil }
-    }
-
-    /// Touches private metadata in batches, so a failure limits the unsaved work and a large library
-    /// does not need one save per record. Returns nil when any save fails; batches saved before the
-    /// failure stay dirty and will upload, and a retry touches every record again.
-    private func requeue<T: PersistentModel>(_ items: [T], _ touch: ReferenceWritableKeyPath<T, Date>) -> Int? {
-        let batchSize = 200
-        var done = 0
-        var start = 0
-        while start < items.count {
-            let batch = Array(items[start..<min(start + batchSize, items.count)])
-            let stamp = Date()
-            for item in batch { item[keyPath: touch] = stamp }
-            guard save() else {
-                context.rollback()
-                requeueError = "重新上传失败，已完成的记录保持不变：\(saveError ?? "未知错误")"
-                return nil
-            }
-            done += batch.count
-            start += batchSize
-        }
-        return done
     }
 
     private func saveOrRollback() -> Bool {

@@ -23,8 +23,8 @@ Dictionaries on the Mac tend to grow into study platforms: feeds, streaks, ranki
 that wants to talk. GlanceDict only looks words up. It lives in the menu bar, opens where your
 cursor is, and closes as soon as you have read the sense.
 
-No account, no ads, no AI, no analytics. One permission, and only if you want the shortcuts that
-read other apps.
+No account, no ads, no AI, no analytics. Accessibility is needed only for the shortcuts that read
+other apps, and notifications only if you turn on the review reminder.
 
 ## Look up without leaving the app
 

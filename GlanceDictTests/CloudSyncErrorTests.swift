@@ -44,18 +44,4 @@ final class CloudSyncErrorTests: XCTestCase {
         XCTAssertNil(store.syncProblem)
         XCTAssertEqual(store.lastSyncedAt, importedAt)
     }
-
-    func testRequeueKeepsContentAndCountsEveryRecord() throws {
-        let store = RecordStore(inMemory: true, defaults: UserDefaults(suiteName: "com.blaine.glancedict.tests.\(UUID().uuidString)")!)
-        let record = LookupRecord(text: "happy", kind: .word, language: .english)
-        record.meaning = "adj. 快乐的"
-        store.context.insert(record)
-        store.context.insert(VocabularyItem(word: "happy", phonetic: "", meaning: "快乐的"))
-        try store.context.save()
-        let outcome = store.requeueAllForUpload()
-        XCTAssertTrue(outcome.isComplete)
-        XCTAssertEqual(outcome.requeued, 2)
-        XCTAssertEqual(record.meaning, "adj. 快乐的")
-        XCTAssertEqual(store.vocabularyItem(for: "happy")?.meaning, "快乐的")
-    }
 }

@@ -83,23 +83,7 @@ struct SourceSettings: View {
         }
     }
 
-    /// Says exactly what was requested and what is known: a later export is not proof that every record
-    /// in the batch reached iCloud, so this never calls the batch complete.
-    private var requeueDetail: String {
-        if let error = store.requeueError {
-            return store.isTemporary ? error : "\(error)可以再点一次。"
-        }
-        guard let requested = store.requeueRequestedAt else {
-            return "另一台 Mac 看不到这台的旧记录时点一次。内容不变，不会删除任何数据。"
-        }
-        let when = requested.formatted(date: .abbreviated, time: .shortened)
-        let count = "已请求重新上传 \(store.requeueRequestedCount) 条记录（\(when)）。"
-        return store.hasExportedSinceRequest
-            ? count + "之后 iCloud 完成过一次导出，但这不代表每条记录都已上传；可在另一台 Mac 上确认。"
-            : count + "上传由 iCloud 排队处理，这里看不到每条记录是否已完成。"
-    }
-
-    /// Counts and the re-upload stay folded away: they are for fixing sync, not for everyday settings.
+    /// Counts stay folded away: they are for fixing sync, not for everyday settings.
     @ViewBuilder
     private var troubleshooting: some View {
         Button {
@@ -121,9 +105,6 @@ struct SourceSettings: View {
             VStack(alignment: .leading, spacing: 0) {
                 Text("这台 Mac 上有 \(records.count) 条查询记录、\(vocabulary.count) 个生词。")
                     .appFont(size: 12).foregroundStyle(GD.Palette.text2)
-                SettingsRow(title: "重新上传全部记录", detail: requeueDetail) {
-                    Button("重新上传") { store.requeueAllForUpload() }
-                }
             }
             .padding(.bottom, 4)
             .transition(Motion.reveal(reducesMotion))

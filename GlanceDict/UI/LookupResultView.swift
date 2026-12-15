@@ -142,7 +142,9 @@ enum Pronouncer {
 
     static func play(_ word: String, american: Bool) {
         guard let url = YoudaoClient.pronunciationURL(for: word, american: american) else { return }
-        player = AVPlayer(url: url)
+        // AVPlayer reads the system cookie store on its own; the audio request must carry no cookie.
+        let asset = AVURLAsset(url: url, options: [AVURLAssetHTTPCookiesKey: [HTTPCookie]()])
+        player = AVPlayer(playerItem: AVPlayerItem(asset: asset))
         player?.play()
     }
 }

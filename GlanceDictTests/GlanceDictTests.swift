@@ -372,6 +372,36 @@ final class YoudaoDecodingTests: XCTestCase {
         XCTAssertNil(YoudaoClient.decrypt("not base64!!", key: "k", iv: "v"))
     }
 
+    /// A cookie stored for Youdao's host must never be replayed. The control half matters: it shows
+    /// the two assertions below actually distinguish a cookie-carrying session from a cookie-free one.
+    /// Cookie attachment happens below `URLProtocol`, so this is checked on the configuration; the
+    /// end-to-end check against a real socket is in the release notes for Build 32.
+    func testDefaultSessionNeitherSendsNorStoresCookies() {
+        let appSession = YoudaoClient.defaultSession.configuration
+        let sharedSession = URLSession.shared.configuration
+
+        // Control: the session the app used before this fix does carry cookies.
+        XCTAssertTrue(sharedSession.httpShouldSetCookies, "URLSession.shared must attach cookies")
+        XCTAssertNotNil(sharedSession.httpCookieStorage, "URLSession.shared must keep cookies")
+
+        // The app's session refuses them in both directions.
+        XCTAssertFalse(appSession.httpShouldSetCookies, "no cookie may be attached to a request")
+        XCTAssertNil(appSession.httpCookieStorage, "no cookie may be kept between requests")
+
+        // The precondition is real: a cookie for Youdao's host can exist in the shared store.
+        let cookie = HTTPCookie(properties: [
+            .domain: "dict.youdao.com", .path: "/", .name: "OUTFOX_SEARCH_USER_ID", .value: "probe",
+            .secure: "TRUE",
+        ])!
+        HTTPCookieStorage.shared.setCookie(cookie)
+        defer { HTTPCookieStorage.shared.deleteCookie(cookie) }
+        let visible = HTTPCookieStorage.shared.cookies(for: URL(string: "https://dict.youdao.com")!) ?? []
+        XCTAssertTrue(
+            visible.contains { $0.name == "OUTFOX_SEARCH_USER_ID" && $0.value == "probe" },
+            "the probe cookie must be visible to the shared store, or the check above proves nothing"
+        )
+    }
+
     func testDecodesDictionarySubset() throws {
         let json = """
         {"ec":{"word":{"usphone":"ˈhæpi","trs":[{"pos":"adj.","tran":"快乐的"}],
@@ -1274,134 +1304,9 @@ final class RecentWordLookupsTests: XCTestCase {
 }
 
 @MainActor
-final class RequeueAndRescheduleTests: XCTestCase {
+final class RescheduleAndRevisionTests: XCTestCase {
     private func testDefaults() -> UserDefaults {
         UserDefaults(suiteName: "com.blaine.glancedict.tests.\(UUID().uuidString)")!
-    }
-
-    func testRequeueFailureIsReportedAndLeavesContentAndClaimAlone() throws {
-        var shouldFail = false
-        let defaults = testDefaults()
-        let store = RecordStore(inMemory: true, saveContext: { context in
-            if shouldFail { throw CocoaError(.fileWriteOutOfSpace) }
-            try context.save()
-        }, defaults: defaults)
-        let record = LookupRecord(text: "happy", kind: .word, language: .english)
-        record.meaning = "adj. 快乐的"
-        store.context.insert(record)
-        let item = VocabularyItem(word: "happy", phonetic: "", meaning: "快乐")
-        store.context.insert(item)
-        try store.context.save()
-
-        shouldFail = true
-        let outcome = store.requeueAllForUpload()
-        XCTAssertFalse(outcome.isComplete)
-        XCTAssertNotNil(outcome.error)
-        XCTAssertNil(store.requeueRequestedAt, "A failed run must not claim the request")
-        XCTAssertEqual(store.requeueRequestedCount, 0)
-        XCTAssertEqual(record.meaning, "adj. 快乐的")
-        XCTAssertEqual(item.meaning, "快乐")
-
-        shouldFail = false
-        let retry = store.requeueAllForUpload()
-        XCTAssertTrue(retry.isComplete)
-        XCTAssertEqual(retry.requeued, 2)
-        XCTAssertEqual(record.meaning, "adj. 快乐的")
-        XCTAssertEqual(item.meaning, "快乐")
-        XCTAssertGreaterThan(record.cloudTouch, .distantPast)
-        XCTAssertEqual(store.requeueRequestedCount, 2)
-        XCTAssertNotNil(store.requeueRequestedAt)
-        XCTAssertFalse(store.hasExportedSinceRequest, "No export has happened yet")
-    }
-
-    func testRequeueOnAnUnreadableStoreWritesNothingAndKeepsNoClaim() throws {
-        let defaults = testDefaults()
-        let store = RecordStore(inMemory: true, defaults: defaults)
-        let record = LookupRecord(text: "happy", kind: .word, language: .english)
-        record.meaning = "adj. 快乐的"
-        store.context.insert(record)
-        try store.context.save()
-        store.fetchAllForRequeue = { throw CocoaError(.fileReadCorruptFile) }
-
-        let outcome = store.requeueAllForUpload()
-
-        XCTAssertFalse(outcome.isComplete)
-        XCTAssertNil(store.requeueRequestedAt)
-        XCTAssertEqual(record.meaning, "adj. 快乐的")
-        XCTAssertEqual(record.cloudTouch, .distantPast, "A read failure must not touch any record")
-    }
-
-    func testAFailureInALaterBatchLeavesContentUnchangedAndARetryCompletes() throws {
-        var call = 0
-        var failOnCall = 0
-        let defaults = testDefaults()
-        let store = RecordStore(inMemory: true, saveContext: { context in
-            call += 1
-            if call == failOnCall { throw CocoaError(.fileWriteOutOfSpace) }
-            try context.save()
-        }, defaults: defaults)
-        // Two batches of 200: the second save is the first batch's successor, so the run stops there.
-        for index in 0..<250 {
-            let record = LookupRecord(text: "word\(index)", kind: .word, language: .english)
-            record.meaning = "释义 \(index)"
-            store.context.insert(record)
-        }
-        try store.context.save()
-
-        call = 0
-        failOnCall = 2
-        let outcome = store.requeueAllForUpload()
-        XCTAssertFalse(outcome.isComplete)
-        XCTAssertNil(store.requeueRequestedAt, "A partial run is not a claim")
-        let stored = try store.context.fetch(FetchDescriptor<LookupRecord>())
-        XCTAssertEqual(stored.count, 250)
-        XCTAssertTrue(stored.allSatisfy { record in
-            record.meaning == "释义 " + String(record.text.dropFirst("word".count))
-        }, "No record's content may change, not even in the batch that was saved before the failure")
-        XCTAssertTrue(stored.contains { $0.cloudTouch > .distantPast }, "The first batch is already dirty")
-        XCTAssertTrue(stored.contains { $0.cloudTouch == .distantPast }, "The failed batch is not")
-
-        call = 0
-        failOnCall = 0
-        let retry = store.requeueAllForUpload()
-        XCTAssertTrue(retry.isComplete)
-        XCTAssertEqual(retry.requeued, 250)
-        XCTAssertEqual(store.requeueRequestedCount, 250)
-        XCTAssertTrue(try store.context.fetch(FetchDescriptor<LookupRecord>()).allSatisfy { $0.cloudTouch > .distantPast })
-    }
-
-    func testLegitimateTrailingZeroWidthCharactersSurviveRequeue() throws {
-        let defaults = testDefaults()
-        let store = RecordStore(inMemory: true, defaults: defaults)
-        // A real content suffix, not a marker: the private metadata must leave it exactly as it is.
-        let original = "adj. 快乐的\u{200B}"
-        let record = LookupRecord(text: "happy", kind: .word, language: .english)
-        record.meaning = original
-        store.context.insert(record)
-        let item = VocabularyItem(word: "happy", phonetic: "", meaning: "快乐\u{200C}")
-        store.context.insert(item)
-        try store.context.save()
-
-        XCTAssertTrue(store.requeueAllForUpload().isComplete)
-        XCTAssertEqual(record.meaning, original)
-        XCTAssertEqual(item.meaning, "快乐\u{200C}")
-    }
-
-    func testExportAfterRequestDoesNotMeanTheWholeBatchFinished() throws {
-        let defaults = testDefaults()
-        let store = RecordStore(inMemory: true, defaults: defaults)
-        store.context.insert(LookupRecord(text: "happy", kind: .word, language: .english))
-        try store.context.save()
-        XCTAssertTrue(store.requeueAllForUpload().isComplete)
-        let requested = try XCTUnwrap(store.requeueRequestedAt)
-
-        // An import after the request is not an export.
-        store.applySyncEvent(error: nil, succeeded: true, syncedAt: requested.addingTimeInterval(1), exported: false)
-        XCTAssertFalse(store.hasExportedSinceRequest)
-
-        // A later export is only evidence of one export, not of every record in the batch.
-        store.applySyncEvent(error: nil, succeeded: true, syncedAt: requested.addingTimeInterval(2), exported: true)
-        XCTAssertTrue(store.hasExportedSinceRequest)
     }
 
     func testRescheduleFailureRollsBackAndKeepsTheReminderAsItWas() throws {
@@ -1435,7 +1340,7 @@ final class RequeueAndRescheduleTests: XCTestCase {
         let start = store.changeRevision
         XCTAssertTrue(store.addVocabulary(word: "happy", phonetic: "", meaning: "快乐"))
         XCTAssertEqual(store.changeRevision, start + 1)
-        store.applySyncEvent(error: nil, succeeded: true, syncedAt: Date(), exported: false)
+        store.applySyncEvent(error: nil, succeeded: true, syncedAt: Date())
         XCTAssertEqual(store.changeRevision, start + 1, "An import event is reported by the caller, not by applySyncEvent")
     }
 }
@@ -1463,16 +1368,10 @@ final class TemporaryStoreTests: XCTestCase {
         XCTAssertTrue(temporary.storeOpenError?.contains("临时模式") == true)
         XCTAssertTrue(temporary.storeOpenError?.contains("不会保存") == true)
         XCTAssertEqual(try Data(contentsOf: url), garbage, "The original file must not be modified")
-        XCTAssertNil(defaults.object(forKey: "requeueRequestedAt"),
-                     "A temporary store never claims a re-upload")
-
-        // The temporary store is usable, but a re-upload must refuse rather than claim anything.
+        // The temporary store is usable, and nothing claims a durable write.
         let record = LookupRecord(text: "happy", kind: .word, language: .english)
         temporary.context.insert(record)
         XCTAssertNoThrow(try temporary.context.save())
-        let outcome = temporary.requeueAllForUpload()
-        XCTAssertFalse(outcome.isComplete)
-        XCTAssertNil(temporary.requeueRequestedAt)
 
         // Repair the file (here: remove the garbage) and open the same path again.
         try FileManager.default.removeItem(at: url)

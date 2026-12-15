@@ -24,7 +24,17 @@ struct YoudaoClient {
     private static let dictSignKey = "Mk6hqtUp33DGGtoS63tTJbMUYjRrG1Lu"
     private static let translateKeyGetterKey = "asdjnjfenknafdfsdfsd"
 
-    var session: URLSession = .shared
+    /// Every request here goes through a cookie-less configuration. Youdao's web endpoints set
+    /// cookies, and `URLSession.shared` would replay whatever it stored, so neither sending nor
+    /// keeping a cookie may depend on what the server or the system cookie store happens to hold.
+    static let defaultSession: URLSession = {
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.httpCookieStorage = nil
+        configuration.httpShouldSetCookies = false
+        return URLSession(configuration: configuration)
+    }()
+
+    var session: URLSession = YoudaoClient.defaultSession
 
     // MARK: Dictionary
 

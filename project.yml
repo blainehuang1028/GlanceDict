@@ -9,7 +9,7 @@ settings:
     DEVELOPMENT_TEAM: 8F4U9332CT
     SWIFT_VERSION: "5.0"
     MARKETING_VERSION: "2.0.0"
-    CURRENT_PROJECT_VERSION: "31"
+    CURRENT_PROJECT_VERSION: "32"
 packages:
   Sparkle:
     url: https://github.com/sparkle-project/Sparkle
@@ -20,7 +20,12 @@ targets:
     platform: macOS
     dependencies:
       - package: Sparkle
-    sources: [GlanceDict]
+    sources:
+      - GlanceDict
+      # The ECDICT and Sparkle licenses must travel with every copy of the app, so the notices
+      # document itself is bundled instead of only living in the repository.
+      - path: THIRD_PARTY_NOTICES.md
+        buildPhase: resources
     info:
       path: GlanceDict/Info.plist
       properties:

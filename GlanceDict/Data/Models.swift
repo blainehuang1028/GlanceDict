@@ -18,10 +18,6 @@ final class LookupRecord {
     var example: String = ""
     /// Inflections and same-root words, e.g. "比较级 happier；n. happiness".
     var forms: String = ""
-    /// Private sync metadata, never shown. An old record uploaded to the CloudKit Development
-    /// environment needs one real attribute change to become dirty again; bumping this field does
-    /// that without touching anything the user wrote (no marker in `meaning` or any other content).
-    var cloudTouch: Date = Date.distantPast
 
     init(text: String, kind: QueryKind, language: QueryLanguage, date: Date = Date()) {
         self.text = text
@@ -48,8 +44,6 @@ final class VocabularyItem {
     var lastReviewedAt: Date?
     /// The user's tags, one per line. A string instead of a related entity keeps the CloudKit schema to one field.
     var tagsRaw: String = ""
-    /// Private sync metadata, never shown. See `LookupRecord.cloudTouch`.
-    var cloudTouch: Date = Date.distantPast
 
     init(word: String, phonetic: String, meaning: String, now: Date = Date()) {
         self.word = word
