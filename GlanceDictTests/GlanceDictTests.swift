@@ -388,16 +388,18 @@ final class YoudaoDecodingTests: XCTestCase {
         XCTAssertFalse(appSession.httpShouldSetCookies, "no cookie may be attached to a request")
         XCTAssertNil(appSession.httpCookieStorage, "no cookie may be kept between requests")
 
-        // The precondition is real: a cookie for Youdao's host can exist in the shared store.
+        // The precondition is real: a cookie for a host can exist in the shared store. An isolated
+        // domain and name are used so this never overwrites or deletes a cookie the app really has.
+        let probeDomain = "glancedict-cookie-test.invalid"
+        let probeName = "GlanceDictCookieProbe"
         let cookie = HTTPCookie(properties: [
-            .domain: "dict.youdao.com", .path: "/", .name: "OUTFOX_SEARCH_USER_ID", .value: "probe",
-            .secure: "TRUE",
+            .domain: probeDomain, .path: "/", .name: probeName, .value: "probe",
         ])!
         HTTPCookieStorage.shared.setCookie(cookie)
         defer { HTTPCookieStorage.shared.deleteCookie(cookie) }
-        let visible = HTTPCookieStorage.shared.cookies(for: URL(string: "https://dict.youdao.com")!) ?? []
+        let visible = HTTPCookieStorage.shared.cookies(for: URL(string: "https://\(probeDomain)/")!) ?? []
         XCTAssertTrue(
-            visible.contains { $0.name == "OUTFOX_SEARCH_USER_ID" && $0.value == "probe" },
+            visible.contains { $0.name == probeName && $0.value == "probe" },
             "the probe cookie must be visible to the shared store, or the check above proves nothing"
         )
     }
