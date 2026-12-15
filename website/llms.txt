@@ -10,12 +10,13 @@
 GlanceDict 是一个 Mac 菜单栏词典，只做查词和翻译，不含 AI 功能。在任何 App 里选中文字后按 ⌥D，或连按两次 ⌘C，释义就出现在浮窗里；也可以按 ⌥A 打开输入框。它有三种词典来源：在线释义（附带例句和句子翻译）、macOS 自带英英词典，以及内置的 ECDICT 离线词库（约 9 万词条，断网时自动顶上）。查过的词可以收进生词本、加标签并按标签筛选，导出 Anki（TSV）或 CSV，装了 AnkiConnect 也可以直接推送到 Anki，或者填自己的 flomo API 地址逐词发送；生词按 1、2、4、7、15、30 天的默认间隔复习，复习页有最近 12 周的记录热力图，可以设一个时间提醒复习（默认关闭）。历史页可以按今天、最近 7 天、最近 30 天筛选，也能多选后批量删除。历史和生词本可通过用户自己的 iCloud 在多台 Mac 间同步，默认开启，可以关闭。需要 macOS 15 及以上，Apple 芯片和 Intel 都支持。
 
 ## Pricing
-免费。当前版本 1.2.0 (Build 30)，已通过 Apple 公证。
+免费。当前版本 2.0.0 (Build 32)，已通过 Apple 公证。
 
 ## Key pages
-- [下载](https://glancedict.heyblaine.com/download/GlanceDict-1.2.0-30.dmg): DMG 安装包，约 10.4 MB
+- [下载](https://glancedict.heyblaine.com/download/GlanceDict-2.0.0-32.dmg): DMG 安装包，约 10.4 MB
 - [隐私说明](https://glancedict.heyblaine.com/privacy/): 数据存放位置、在线查询会发送什么、网站不放统计代码
 
 ## Links
 - Website: https://glancedict.heyblaine.com/
+- Source: https://github.com/blainehuang1028/GlanceDict
 - Contact: blainehuang@outlook.com

@@ -3,25 +3,24 @@
     <channel>
         <title>GlanceDict</title>
         <item>
-            <title>1.2.0</title>
-            <pubDate>Thu, 03 Dec 2026 04:16:17 +0800</pubDate>
+            <title>2.0.0</title>
+            <pubDate>Tue, 15 Dec 2026 21:14:44 +0800</pubDate>
             <link>https://glancedict.heyblaine.com/</link>
-            <sparkle:version>30</sparkle:version>
-            <sparkle:shortVersionString>1.2.0</sparkle:shortVersionString>
+            <sparkle:version>32</sparkle:version>
+            <sparkle:shortVersionString>2.0.0</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
-            <description><![CDATA[<h3>GlanceDict 1.2</h3>
+            <description><![CDATA[<h3>GlanceDict 2.0.0 (Build 32)</h3>
 <ul>
-<li>生词本可以给词加标签，按标签和状态筛选；右键就能加，标签多了在「管理标签…」里改名、合并、删除。</li>
-<li>生词可以直接推出去：Anki 开着并装了 AnkiConnect，就推到你选的牌组，重复的词自动跳过；也可以填自己的 flomo API 地址，每个词发一条 memo。</li>
-<li>导出 Anki（TSV）会带上标签，并可按标签筛选导出；CSV 文件导出整个生词本。</li>
-<li>复习页下方多了一张热力图，最近 12 周的复习记录一眼看完，点一格列出那天复习过的词。</li>
-<li>复习提醒：在设置里打开，选一个时间，当天有词到期才发通知，默认关闭。</li>
-<li>历史页可以只看今天、最近 7 天或最近 30 天，也能多选后一起删除。</li>
-<li>划词时去掉单词首尾的标点，「glance,」和「「词典」」都能直接命中原词。</li>
-<li>侧栏底部只留设置齿轮，点它或按 ⌘, 打开设置；设置里加了「发送反馈…」，会打开一封写好版本信息的邮件。</li>
+<li>修复 2.0 测试版（Build 31）在 iCloud 同步时被云端拒绝写入的问题；不改变生产环境数据结构和正常自动同步。</li>
+<li>收藏、删除、改期和评分保存失败时会回滚并就地提示错误；添加生词、修改或删除标签时若读取失败会明确报错，不再静默当成空记录。</li>
+<li>连按 ⌘C 和 ⌥D 会先确认文字来自本次操作；无法确认时只预填到输入框，按 Return 才查询。</li>
+<li>CSV 导出对以 = + - @ 开头的内容加前导单引号；TSV/Anki 导出会转义 HTML。</li>
+<li>联网查词和发音不再发送或保存 Cookie，隐私说明同步更新。</li>
+<li>App 内随包附带 ECDICT 和 Sparkle 的完整许可声明。</li>
+<li>升级前请先备份数据。这一版不提供只由开发签名版本上传的历史记录补传修复，也没有实测 Mac 与 iPhone 之间的同步。</li>
 </ul>
 ]]></description>
-            <enclosure url="https://glancedict.heyblaine.com/download/GlanceDict-1.2.0-30.dmg" length="10901425" type="application/octet-stream" sparkle:edSignature="Em93gZ24RJ2Yp61DhDcKEik6gfGlGyZYysbYXXq2pKqb2+4XQigRg8bHdPO8oldz7Oxbewaas8X3wt/hb4ieBQ=="/>
+            <enclosure url="https://glancedict.heyblaine.com/download/GlanceDict-2.0.0-32.dmg" length="10941887" type="application/octet-stream" sparkle:edSignature="iygobgSqA4MSDHRsQLDBlAqxopL0mdFTxaoKnxVuzjfwP9GctyNYF5+kW2zIZLWqlQxJ83UdH0fubLQVwhu1DQ=="/>
         </item>
     </channel>
 </rss>

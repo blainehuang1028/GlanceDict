@@ -62,24 +62,23 @@ Mac 上的詞典常常長成學習平台：動態消息、連續打卡、排行�
 
 ## 現在的狀態
 
-- **1.2.0** 是今天可以下載的版本：Developer ID 簽章，已通過 Apple 公證，免費。
-- **2.0** 是目前開發線：同一個 Mac 版，帶上 2.0 的複習與儲存修正。2.0.0（Build 31）已以預發布
-  提供，但不會透過自動更新推送。
+- **2.0.0（Build 32）** 是今天可以下載的版本：Developer ID 簽章，已通過 Apple 公證，免費。
 - App 介面是簡體中文。
 - 本倉庫**只有 macOS 版**。iPhone 版不開源，也不在這個倉庫裡。
 
 ## 安裝
 
-從 [glancedict.heyblaine.com](https://glancedict.heyblaine.com/) 下載 1.2.0，打開 DMG，把
+從 [glancedict.heyblaine.com](https://glancedict.heyblaine.com/) 或
+[Releases](https://github.com/blainehuang1028/GlanceDict/releases) 下載 2.0.0，打開 DMG，把
 GlanceDict 拖進「應用程式」。第一次啟動時，如果你要用 `⌥D`、連按複製和選取圖示，就依提示開啟
-輔助使用權限。
+輔助使用權限。從原始碼建置見下文。
 
-**2.0.0（Build 31）** 已經以預發布放在
-[Releases](https://github.com/blainehuang1028/GlanceDict/releases)，有簽章和公證。官網目前仍然提供
-1.2.0，App 內的更新來源也不會推送這個預發布。從原始碼建置見下文。
+**升級前。** 請先備份資料。這一版不提供只由開發簽章版本上傳的歷史記錄的補傳修正，也沒有實測
+Mac 與 iPhone 之間的同步。
 
 **更新。** App 每天用 Sparkle 檢查一次自己的更新來源，有新版本就在 App 內提示。目前來源裡是
-1.2.0（Build 30）；來源的 EdDSA 簽章與 App 內建的公鑰一致，它指向的 DMG 已通過 Apple 公證。
+2.0.0（Build 32）；EdDSA 簽章對象是更新來源指向的 DMG 安裝包（不是 XML 清單），簽章與 App 內建
+的公鑰一致，該 DMG 已通過 Apple 公證。
 
 ## 從原始碼建置
 
